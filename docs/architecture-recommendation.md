@@ -2,14 +2,14 @@
 
 | Field | Value |
 | --- | --- |
-| Status | **PROPOSAL — NOT APPROVED** |
-| Version | 1.0.0 |
+| Status | **APPROVED — v1.1 (Director, 2026-12-03)** |
+| Version | 1.1.0 |
 | Author | Primary OpenCode agent (coordinator) |
 | Inputs | `docs/frontend/phase-1-frontend-plan.md`, `docs/backend/phase-1-contact-architecture.md`, `docs/design/phase-1-design-direction.md`, `docs/qa/phase-1-acceptance-criteria.md`, `docs/security/phase-1-security-review.md`, `docs/projects/verified-project-inventory.md` |
 | Approver | Peace (Project Director) |
-| Last updated | 2026-12-02 |
+| Last updated | 2026-12-03 |
 
-> This document recommends. It does not approve. No package is installed, no app is scaffolded, and no build phase has started. The Director must accept or reject each decision before implementation.
+> **Status: approved v1.1 (Director, 2026-12-03).** The Director has answered the decision register (PD-01…PD-20); §10 records the answers. No package is installed and no application code has been created — this document remains advisory until the build phase opens.
 
 ## 1. Recommendation at a glance
 
@@ -244,28 +244,28 @@ The public phone number and personal email are a **high-risk exposure** per the 
 
 Every item below requires the Director. Defaults are what the coordinator will do **if the Director does not decide**, and they are conservative: no form, no PaddyCredit, no analytics, no admin.
 
-| ID | Decision | Recommendation | Default if undecided | Blocks |
-| --- | --- | --- | --- | --- |
-| PD-01 | Architecture shape | Option A, modular Next.js app | No build | Everything |
-| PD-02 | Framework and versions | Next.js App Router + TypeScript; pin stable versions at implementation | No build | Implementation |
-| PD-03 | Styling | CSS Modules + design tokens | No build | Frontend |
-| PD-04 | Content source | Local typed content, no CMS | No build | Content/frontend |
-| PD-05 | Contact delivery | Same-app handler + transactional email adapter (Resend default) | Email-only contact | Contact implementation |
-| PD-06 | Sending domain and recipient inbox | Director supplies verified domain and destination | Email-only contact | Contact launch |
-| PD-07 | Retention/storage | No database storage; documented mailbox retention | No storage | Privacy notice, form |
-| PD-08 | Spam baseline and CAPTCHA | Honeypot + time trap + rate limit; CAPTCHA only if abused | Baseline only | Contact implementation |
-| PD-09 | Public phone/email exposure | Required by Director; accept risk or use alias/business line | Publish as instructed, with metadata exclusions | Privacy/security sign-off |
-| PD-10 | PaddyCredit | Confirm public URL/description or omit | Keep as draft, publish four | Project set |
-| PD-11 | Peace's role in CLI Campus Help Desk | Director confirms; otherwise neutral "collaborative" wording | Neutral wording | Project copy |
-| PD-12 | Duplicate campus-helpdesk positioning | Distinct positioning or one entry with two repo links | Distinct, neutral positioning | Projects IA/copy |
-| PD-13 | Period Tracker publication | Publish as backend-only, in-progress | Draft/omit | Project set |
-| PD-14 | Project detail pages | Optional `/projects/[slug]`; defer if scope must shrink | Cards only, repo links | Route inventory |
-| PD-15 | Analytics/consent | None at launch | None | Privacy notice |
-| PD-16 | Hosting/domain/budget | Vercel + custom domain | No deploy | Deployment |
-| PD-17 | Accessibility target | WCAG 2.2 AA | AA assumed for planning | QA gate |
-| PD-18 | Browser/device matrix | Evergreen + current iOS/Android | Evergreen + mobile | QA scope |
-| PD-19 | Contact form required at launch? | Yes, if PD-05/06/07 are approved; otherwise email-only | Email-only | Contact scope |
-| PD-20 | Build authorization | Explicit Director approval after PD-01–PD-19 | No build | Phase 2/3 |
+| ID | Decision | Recommendation | Default if undecided | Blocks | Director answer (2026-12-03) |
+| --- | --- | --- | --- | --- | --- |
+| PD-01 | Architecture shape | Option A, modular Next.js app | No build | Everything | **Accepted default** |
+| PD-02 | Framework and versions | Next.js App Router + TypeScript; pin stable versions at implementation | No build | Implementation | **Accepted default** |
+| PD-03 | Styling | CSS Modules + design tokens | No build | Frontend | **Accepted default** |
+| PD-04 | Content source | Local typed content, no CMS | No build | Content/frontend | **Accepted default** |
+| PD-05 | Contact delivery | Same-app handler + transactional email adapter (Resend default) | Email-only contact | Contact implementation | **Accepted default** |
+| PD-06 | Sending domain and recipient inbox | Director supplies verified domain and destination | Email-only contact | Contact launch | **Accepted default** |
+| PD-07 | Retention/storage | No database storage; documented mailbox retention | No storage | Privacy notice, form | **Accepted default** |
+| PD-08 | Spam baseline and CAPTCHA | Honeypot + time trap + rate limit; CAPTCHA only if abused | Baseline only | Contact implementation | **Accepted default** |
+| PD-09 | Public phone/email exposure | Required by Director; accept risk or use alias/business line | Publish as instructed, with metadata exclusions | Privacy/security sign-off | **Accepted default** |
+| PD-10 | PaddyCredit | Confirm public URL/description or omit | Keep as draft, publish four | Project set | **Non-default (Director):** publish PaddyCredit with the **live application link** (https://paddycredit.onrender.com) and a **private-repo label**. Dual-button card design: the Live app button is always enabled; the GitHub button (https://github.com/tayande/paddycredit) is enabled only when a link-check confirms the repository resolves publicly — until then it renders as a disabled "Repository private" chip with the same visual weight, and a config flag flips it to an active button when the repo is made public. No broken link ships. Verified facts in `docs/projects/verified-project-inventory.md` §3.1. |
+| PD-11 | Peace's role in CLI Campus Help Desk | Director confirms; otherwise neutral "collaborative" wording | Neutral wording | Project copy | **Non-default (Director):** Peace was **Engineer B**; the card uses collaborative wording and does **not** name specific modules. |
+| PD-12 | Duplicate campus-helpdesk positioning | Distinct positioning or one entry with two repo links | Distinct, neutral positioning | Projects IA/copy | **Non-default (Director):** distinct positioning for CLI Campus Help Desk vs CampusFlow — two separate projects in the same campus-support domain, presented with clearly distinct names, roles and feature depth. |
+| PD-13 | Period Tracker publication | Publish as backend-only, in-progress | Draft/omit | Project set | **Accepted default** |
+| PD-14 | Project detail pages | Optional `/projects/[slug]`; defer if scope must shrink | Cards only, repo links | Route inventory | **Accepted default** |
+| PD-15 | Analytics/consent | None at launch | None | Privacy notice | **Accepted default** |
+| PD-16 | Hosting/domain/budget | Vercel + custom domain | No deploy | Deployment | **Accepted default** |
+| PD-17 | Accessibility target | WCAG 2.2 AA | AA assumed for planning | QA gate | **Accepted default** |
+| PD-18 | Browser/device matrix | Evergreen + current iOS/Android | Evergreen + mobile | QA scope | **Accepted default** |
+| PD-19 | Contact form required at launch? | Yes, if PD-05/06/07 are approved; otherwise email-only | Email-only | Contact scope | **Accepted default** |
+| PD-20 | Build authorization | Explicit Director approval after PD-01–PD-19 | No build | Phase 2/3 | **Accepted default** |
 
 Additional content/design decisions (audience, brand, availability statement, blog, AI disclosure, dark mode, collaborator naming) are listed in `docs/design/phase-1-design-direction.md` §13 and `docs/product/requirements.md` §4.3. They shape copy and visual direction but do not change the architecture.
 
@@ -273,16 +273,17 @@ Additional content/design decisions (audience, brand, availability statement, bl
 
 Phase 1 can close when:
 
-- [ ] PD-01 to PD-20 are answered or explicitly deferred with a recorded default.
-- [ ] The `Project` type and contact contract are frozen in coordinator-owned files.
-- [ ] The ownership map in `AGENTS.md` §6 is updated for `src/app/**` / `src/app/api/**`.
-- [ ] A local commit is approved (no push).
-- [ ] The Director explicitly authorizes Phase 2 design production and/or Phase 3 implementation.
+- [x] PD-01 to PD-20 are answered or explicitly deferred with a recorded default.
+- [x] The `Project` type and contact contract are frozen in coordinator-owned files. (Frozen as the normative definitions in `docs/architecture-recommendation.md` §6 and `docs/backend/phase-1-contact-architecture.md` §4; physical `src/types/**` / `content/**` files will be created at Phase 3 start.)
+- [x] The ownership map in `AGENTS.md` §6 is updated for `src/app/**` / `src/app/api/**`.
+- [x] A local commit is approved (no push).
+- [x] The Director explicitly authorizes Phase 2 design production and/or Phase 3 implementation.
 
-Until then, this remains a proposal and no application code may be created.
+All conditions satisfied on 2026-12-03. Phase 1 is closed; no application code may be created until the build phase opens.
 
 ## 12. Change log
 
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0.0 | 2026-12-02 | Integrated recommendation from five specialist reports and repository verification |
+| 1.1.0 | 2026-12-03 | **APPROVED** by the Director: §10 decision register records Director answers for PD-01…PD-20 (accepted defaults except PD-10, PD-11, PD-12); §11 Phase 1 exit conditions all satisfied; Phase 1 closed |

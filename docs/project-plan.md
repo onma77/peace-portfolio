@@ -2,11 +2,11 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Phase 0 complete — awaiting Director decisions |
-| Version | 0.1.0 |
+| Status | Phase 1 complete — Phase 2 (Design) is next |
+| Version | 0.1.1 |
 | Owner | Primary OpenCode coordinator |
 | Approver | Peace (Project Director) |
-| Last updated | 2026-12-02 |
+| Last updated | 2026-12-03 |
 
 ---
 
@@ -83,7 +83,7 @@ A professional portfolio for Peace that presents selected work, communicates cap
 
 ---
 
-### Phase 1 — Discovery and architecture approval
+### Phase 1 — Discovery and architecture approval — **Complete (2026-12-03)**
 
 **Goal:** Resolve product unknowns and approve architecture.
 
@@ -104,6 +104,8 @@ A professional portfolio for Peace that presents selected work, communicates cap
 - File ownership map updated for the chosen stack.
 
 **Gate:** No implementation starts before this phase is approved.
+
+**Status: Complete — 2026-12-03.** The Director answered the full decision register (PD-01…PD-20) in `docs/architecture-recommendation.md` §10 and approved the recommendation; `AGENTS.md` §6 ownership map updated for Next.js App Router paths; the `Project` type and contact contract are frozen in coordinator-owned files.
 
 ---
 
@@ -211,14 +213,27 @@ A professional portfolio for Peace that presents selected work, communicates cap
 | Milestone | Phase | Evidence | Status |
 | --- | --- | --- | --- |
 | M0 Workflow established | 0 | Agent files verified, docs complete | Complete |
-| M1 Architecture approved | 1 | Signed approval checklist | Not started |
+| M1 Architecture approved | 1 | Director approval recorded in `docs/architecture-recommendation.md` v1.1 (2026-12-03) | Complete, 2026-12-03 |
 | M2 Design approved | 2 | Design handoff + Director approval | Not started |
 | M3 Foundation green | 3 | CI and local quality gates pass | Not started |
 | M4 Feature complete | 4 | Acceptance criteria and QA pass | Not started |
 | M5 Release ready | 5 | QA recommendation + security sign-off | Not started |
 | M6 Live | 6 | Production verification | Not started |
 
-## 7. Current sprint — Phase 0
+## 7. Current sprint — Phase 2 — Design (next)
+
+The Phase 2 design workstream is the next to start. The architecture (v1.1) is approved; design production opens with the following backlog, sequenced so the design handoff is complete before any implementation task is brief'd:
+
+| Task | Owner | Status | Notes |
+| --- | --- | --- | --- |
+| P2-D1 Audience and positioning synthesis | ui-ux-designer | Not started | Use the Director's recorded answers; no invented personas |
+| P2-D2 Information architecture and user flows (four routes + optional detail page) | ui-ux-designer | Not started | Include error/empty states |
+| P2-D3 Wireframes: Home, About, Projects, Contact, optional `/projects/[slug]` | ui-ux-designer | Not started | All states per design direction |
+| P2-D4 Visual system and design tokens (contrast-verified) | ui-ux-designer | Not started | Tokens from `docs/design/phase-1-design-direction.md` |
+| P2-D5 Component specifications: nav, project card, contact form island, button/chip set | ui-ux-designer | Not started | Must cover the PaddyCredit dual-button pattern (enabled live link + disabled "Repository private" chip) and PD-12 distinct campus-helpdesk positioning |
+| P2-D6 Design handoff checklist and accessibility verification (contrast, keyboard, focus) | ui-ux-designer | Not started | Gate for Phase 3 task briefs |
+
+Phase 0 tasks previously tracked in this sprint remain complete:
 
 | Task | Owner | Status |
 | --- | --- | --- |
@@ -347,3 +362,4 @@ Emergency security fixes may proceed only far enough to contain the issue, then 
 | Version | Date | Change |
 | --- | --- | --- |
 | 0.1.0 | 2026-12-02 | Initial plan created during Phase 0 |
+| 0.1.1 | 2026-12-03 | Phase 1 closed: §5 Phase 1 marked complete (2026-12-03); M1 architecture approval complete; §7 retitled "Phase 2 — Design (next)" with design handoff backlog added |

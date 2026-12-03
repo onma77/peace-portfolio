@@ -60,12 +60,12 @@ Read the relevant documents before starting a task. Do not rely on memory of a p
 
 ## 6. Agent roster and write ownership
 
-Paths below are the **provisional default ownership map**. The coordinator must confirm exact paths in each task brief, and update this map when the approved stack changes.
+This is the **approved ownership map for the Next.js App Router stack** (`docs/architecture-recommendation.md` v1.1, Director-approved 2026-12-03). The coordinator still confirms exact paths in each task brief.
 
 | Agent | Mode | Owns (write) | Must not write |
 | --- | --- | --- | --- |
-| `frontend-engineer` | subagent | `apps/web/**`, `web/**`, `frontend/**`, `src/app/**` (except `src/app/api/**`), `src/components/**`, `src/features/**`, `src/hooks/**`, `src/styles/**`, `src/client/**`, `src/lib/client/**`, `src/ui/**`, `public/**`, `docs/frontend/**` | Backend, database, migrations, shared contracts, design docs, e2e tests, root config, governance |
-| `backend-engineer` | subagent | `apps/api/**`, `server/**`, `backend/**`, `src/server/**`, `src/api/**`, `src/app/api/**`, `src/lib/server/**`, `src/db/**`, `db/**`, `prisma/**`, `migrations/**`, `supabase/**`, `tests/integration/**`, `tests/unit/backend/**`, `docs/backend/**` | Frontend UI, styles, design docs, e2e tests, root config, governance |
+| `frontend-engineer` | subagent | `src/app/**` (except `src/app/api/**`), `src/components/**`, `src/features/**`, `src/hooks/**`, `src/styles/**`, `src/ui/**`, `src/lib/client/**`, `public/**`, `docs/frontend/**` | Backend, shared contracts, design docs, e2e tests, root config, governance |
+| `backend-engineer` | subagent | `src/app/api/**`, `src/server/**`, `src/lib/server/**`, `tests/integration/**`, `tests/unit/backend/**`, `docs/backend/**` | Frontend UI, styles, design docs, e2e tests, root config, governance |
 | `ui-ux-designer` | subagent | `docs/design/**`, `docs/research/**`, `design/**`, `content/design-notes/**` | All application code, tests, configuration, governance |
 | `qa-engineer` | subagent | `tests/e2e/**`, `tests/acceptance/**`, `tests/qa/**`, `tests/fixtures/**`, `qa/**`, `docs/qa/**`, `playwright.config.*` | Production source, backend logic, design specs, root config, governance |
 | `security-reviewer` | subagent | Nothing — **read-only** | Everything; no edits, no shell commands |
@@ -75,10 +75,11 @@ Paths below are the **provisional default ownership map**. The coordinator must 
 These are owned by the primary coordinator and require explicit assignment before an agent edits them:
 
 - `AGENTS.md`, `.opencode/**`
-- `docs/architecture.md`, `docs/project-plan.md`, `docs/agent-workflow.md`
-- Root configuration: `package.json`, lockfiles, `tsconfig.json`, `next.config.*`, `vite.config.*`, `eslint.config.*`, `prettier.config.*`, CI workflows
+- `docs/architecture*.md` (including `docs/architecture-recommendation.md`), `docs/project-plan.md`, `docs/agent-workflow.md`
+- Root configuration: `package.json`, lockfiles, `tsconfig.json`, `next.config.*`, `eslint.config.*`, `prettier.config.*`, CI workflows
 - Shared contracts: `src/types/**`, `packages/shared/**`
 - `content/**` production content (unless a task brief assigns a specific subtree)
+- Governance files (this document and the other items in this list)
 
 If an agent needs a shared file changed, it must request the change from the coordinator with the exact diff or requirement.
 
@@ -184,7 +185,6 @@ Until these are answered, agents may research and document options but must not 
 - OpenCode config: `.opencode/opencode.json`; agent files: `.opencode/agents/*.md`.
 - Reload after config changes: `opencode reload`.
 - Verify agent discovery: `opencode api agent.list --param "location[directory]=<absolute-project-path>"`. Use the operation ID (`agent.list`), not the raw path, for `--param` to be applied.
-- On this Windows machine, run the CLI as `& "$env:APPDATA\npm\opencode.cmd"` if PowerShell script execution is blocked.
 - Application build/test commands will be added after the stack is approved. Do not guess them.
 
 ## 14. Definition of done
