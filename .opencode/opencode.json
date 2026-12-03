@@ -32,7 +32,7 @@
   },
   "agents": {
     "build": {
-      "permissions": [
+      "permission": [
         { "action": "subagent", "resource": "*", "effect": "deny" },
         { "action": "subagent", "resource": "frontend-engineer", "effect": "allow" },
         { "action": "subagent", "resource": "backend-engineer", "effect": "allow" },
