@@ -1,4 +1,3 @@
-import Link from "next/link";
 import styles from "./ProjectCard.module.css";
 
 /**
@@ -70,11 +69,9 @@ export default function ProjectCard({
         </p>
       )}
 
-      {/* Zone 3: Title — h3 containing the link to /projects/{slug} */}
+/* Zone 3: Title — h3, no link (detail pages deferred per PD-14/QA Q-01) */
       <h3 className={styles.title}>
-        <Link href={`/projects/${slug}`} className={styles.titleLink} aria-describedby={`summary-${slug}`}>
-          {title}
-        </Link>
+        {title}
       </h3>
 
       {/* Zone 4: Summary — ≤ 160 characters, 3 lines max */}

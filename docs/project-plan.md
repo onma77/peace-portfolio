@@ -220,21 +220,28 @@ A professional portfolio for Peace that presents selected work, communicates cap
 | M5 Release ready | 5 | QA recommendation + security sign-off | Not started |
 | M6 Live | 6 | Production verification | Not started |
 
-## 7. Current sprint — Phase 3 — Foundation (in progress)
+## 7. Current sprint — Phase 4 — Feature implementation (in progress)
 
-The Phase 3 foundation work is in progress. The Next.js 16.5.0 scaffold has been created in the repo root (Director-approved stack: Next.js App Router + TypeScript + CSS Modules + npm). The `frontend-engineer` subagent is completing the `src/components/` and `src/styles/` placeholder files (T-3-01). Remaining Phase 3 tasks:
+Phase 3 foundation is substantially complete: the Next.js 16.5.0 scaffold is committed (`2635934`), design tokens are in `src/styles/tokens.css` (committed in `aae2e17` as part of T-4-01), and the global layout (Navigation, Footer, skip link) + Home page are committed (`aae2e17`). The `frontend-engineer` is implementing the three remaining routes (`/projects`, `/about`, `/contact`) as T-4-02.
+
+**Director decisions for T-4-02 (recorded 2026-12-04):**
+- Project detail pages (`/projects/{slug}`) are **out of scope** this task. Card title links are stripped; the repository button is the card's only interactive target.
+- About Background section is a **[CONTENT REQUIRED] placeholder** (Director to supply education, training, experience).
+- Contact form is a **visual placeholder** with `maxLength` attributes from design direction §7.3 (pending Director confirmation, QA Q-04). Submit button is disabled.
 
 | Task | Owner | Status | Notes |
 | --- | --- | --- | --- |
-| P3-F1 Next.js scaffold + root config + lockfile | coordinator | Complete | `create-next-app` run in temp dir, moved into repo root. Tailwind removed (PD-03 is CSS Modules). `package.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `.gitignore`, `next-env.d.ts`, `package-lock.json` all present and coordinator-owned. |
-| P3-F2 `src/app/` layout + "Coming Soon" page | coordinator | Complete | `src/app/layout.tsx` and `src/app/page.tsx` created. `src/app/globals.css` is a clean slate (reset + base typography, no Tailwind). |
-| P3-F3 `src/components/` + `src/styles/` placeholders | frontend-engineer (T-3-01) | In progress | Real placeholder files replacing `.gitkeep`. |
-| P3-F4 Design tokens (CSS custom properties) | coordinator (after T-3-01) | Not started | `src/styles/tokens.css` per `docs/design/phase-1-design-direction.md` §10.6. |
+| P3-F1 Next.js scaffold + root config + lockfile | coordinator | Complete | Committed `2635934`. |
+| P3-F2 `src/app/` layout + "Coming Soon" page | coordinator | Complete | Superseded by T-4-01 (global layout + Home). |
+| P3-F3 `src/components/` + `src/styles/` placeholders | frontend-engineer (T-3-01) | Complete | Committed `2635934`. |
+| P3-F4 Design tokens (CSS custom properties) | frontend-engineer (T-4-01) | Complete | `src/styles/tokens.css` committed `aae2e17`. |
 | P3-F5 Shared contracts: `src/types/project.ts` + contact schema | coordinator | Not started | The `Project` interface and contact request/response schema, per `docs/architecture-recommendation.md` §6. |
 | P3-F6 CI pipeline (build + lint + type-check gates) | coordinator | Not started | GitHub Actions workflow in `.github/workflows/`. No push until Director approves. |
 | P3-F7 Environment variable documentation | coordinator | Not started | `.env.example` with documented variable names (no values). |
+| P4-01 Global layout + Home page | frontend-engineer (T-4-01) | Complete | Navigation, Footer, Hero, FeaturedWork, WorkingApproach, AboutTeaser, ContactBand. Committed `aae2e17`. |
+| P4-02 `/projects`, `/about`, `/contact` pages | frontend-engineer (T-4-02) | In progress | Three routes + `ProjectCard` title-link removal. |
 
-Phase 2 design tasks P2-D1 and P2-D2 are complete (committed 2026-12-04). P2-D3 (wireframes), P2-D4 (visual system + tokens), P2-D5 (component specs), P2-D6 (handoff checklist) remain in the Phase 2 backlog and will be sequenced after Phase 3 is green.
+Phase 2 design tasks P2-D1 and P2-D2 are complete. P2-D3 (wireframes) and P2-D4 (visual system) are partially satisfied by the committed Home page (tokens + responsive layout). P2-D5 (component specs) and P2-D6 (handoff checklist) remain in the Phase 2 backlog.
 
 ### Phase 0 tasks (all complete)
 
