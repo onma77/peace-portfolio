@@ -34,7 +34,6 @@ export default function Hero() {
               width={320}
               height={320}
               className="profilePhoto"
-              loading="lazy"
               priority
             />
           </div>
