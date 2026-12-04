@@ -1,11 +1,6 @@
 import Link from "next/link";
 import styles from "./Footer.module.css";
 
-/* Contact details from docs/product/requirements.md §4.1 (Director-supplied).
- * Phone and email must NOT appear in metadata or structured data.
- * tel: value is verbatim per the current spec; international form is an
- * open question (QA Q-05 / B6) — not inferred here.
- */
 const CONTACT = {
   email: "peaceoigoga77@gmail.com",
   phoneDisplay: "09160652443",

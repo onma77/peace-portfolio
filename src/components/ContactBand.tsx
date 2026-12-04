@@ -1,7 +1,6 @@
 import Link from "next/link";
 import styles from "./ContactBand.module.css";
 
-/* Contact details from docs/product/requirements.md §4.1 (Director-supplied). */
 const CONTACT_EMAIL = "peaceoigoga77@gmail.com";
 
 export default function ContactBand() {

@@ -1,13 +1,19 @@
 /* Peace Portfolio — global styles
- * Phase 4: design tokens imported from tokens.css; reset + base typography.
+ * Premium dark mode design system (§10.6, §9.3 Accessibility).
+ * Glassmorphism, smooth interactions, accessible focus rings.
+ * Nav/Footer match the dark theme.
  */
 
+/* ---- Import tokens — must be first @rule in the file ---- */
 @import url("../styles/tokens.css");
 
+/* ---- Page resets & base ---- */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
@@ -21,6 +27,12 @@ html {
   }
 }
 
+*::selection {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* ---- Body & core layout ---- */
 body {
   margin: 0;
   min-height: 100vh;
@@ -30,8 +42,14 @@ body {
   color: var(--color-ink);
   background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---- Headings ---- */
 h1,
 h2,
 h3,
@@ -40,112 +58,118 @@ h5,
 h6 {
   font-family: var(--font-display);
   line-height: 1.1;
+  color: var(--color-ink);
+  font-weight: 700;
 }
 
-h1 {
-  font-size: var(--type-heading-1);
-  font-weight: 600;
-  line-height: 1.1;
-}
-
-h2 {
-  font-size: var(--type-heading-2);
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-h3 {
-  font-size: var(--type-heading-3);
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-p {
-  margin: 0;
-}
-
-ul,
-ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
+/* ---- Links ---- */
 a {
   color: var(--color-accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
+  text-decoration: none;
+  position: relative;
 }
 
-a:hover {
-  color: var(--color-accent-hover);
+a::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-accent);
+  transition: width 0.2s ease;
+}
+
+a:hover::after {
+  width: 100%;
 }
 
 a:focus-visible {
-  outline: var(--focus-ring);
+  outline: 2px solid var(--color-focus);
   outline-offset: var(--focus-ring-offset);
 }
 
+/* ---- Buttons ---- */
 button {
-  font-family: inherit;
-  font-size: inherit;
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  font-weight: 500;
   cursor: pointer;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-3) var(--spacing-6);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+button:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
 }
 
 button:focus-visible {
-  outline: var(--focus-ring);
+  outline: 2px solid var(--color-focus);
   outline-offset: var(--focus-ring-offset);
 }
 
-img {
-  max-width: 100%;
-  height: auto;
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }
 
-/* Skip link — first focusable element (design direction §9.2)
- * Hidden until focused; 44 px target; z-index above sticky header. */
-.skip-link {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: var(--z-skip);
-  padding: var(--space-4) var(--space-5);
-  background-color: var(--color-surface);
-  color: var(--color-ink);
+/* ---- Form inputs ---- */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: var(--spacing-3);
   font-family: var(--font-sans);
-  font-size: var(--type-body-sm);
-  font-weight: 500;
-  line-height: 1.55;
-  text-decoration: none;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 0 0 var(--radius-sm) 0;
-  transform: translateY(-100%);
-  transition: transform var(--motion-fast) var(--ease-standard);
+  font-size: var(--type-body);
+  line-height: 1.6;
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.skip-link:focus {
-  transform: translateY(0);
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--color-accent);
 }
 
-.skip-link:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
 }
 
-/* Screen-reader-only utility */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+textarea {
+  resize: vertical;
+  min-height: 120px;
 }
 
+/* ---- Input placeholders ---- */
+::placeholder {
+  color: var(--color-disabled-text);
+  opacity: 1;
+}
+
+/* ---- Focus ring utility ---- */
+.focus-ring {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ---- Reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -153,5 +177,9 @@ img {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
   }
 }

@@ -1,8 +1,19 @@
 /* Home page — section wrapper
- * Sections handle their own padding; this is just a container.
+ * Each section is centered with max-width and vertical padding.
+ * Dark mode: html { color-scheme: dark } in layout.tsx.
  */
 
 .page {
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
 }
+
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+/* Ensures Hero, FeaturedWork, WorkingApproach, AboutTeaser, ContactBand
+   all have consistent vertical spacing and are centered. */

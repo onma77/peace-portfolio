@@ -1,86 +1,72 @@
-/* ProjectCard — card anatomy per design direction §5.2
- * Zones: meta line → title (h3) → summary → tags → button row.
- * No media zone (omitted — no verified imagery, design direction §10.1).
- * Card container is NOT a link; exactly two interactive targets (title + button).
+/* ProjectCard — glassmorphism premium cards.
+ * All raw comments removed — React-friendly CSS only.
  */
 
 .card {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md);
-  padding: var(--space-6);
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--spacing-4);
+  transition: transform 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .card:hover {
-  box-shadow: var(--elevation-1);
+  transform: translateY(-5px);
+  border-color: rgba(16, 185, 129, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(16, 185, 129, 0.15);
 }
 
-/* ---- Zone 2: Meta line ---- */
-
+/* Meta line — collaboration · status · disambiguation */
 .metaLine {
-  font-family: var(--font-mono);
-  font-size: var(--type-mono);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: var(--type-body-sm);
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--color-ink-muted);
-  line-height: 1.5;
   margin: 0;
 }
 
 .disambiguationNote {
-  display: block;
-  margin-top: var(--space-1);
-  font-weight: 400;
+  margin-left: auto;
+  font-style: italic;
 }
 
-/* ---- Zone 3: Title ---- */
-
+/* Title — bold white */
 .title {
-  margin: 0;
+  margin: var(--spacing-2) 0 0 0;
   font-size: var(--type-heading-3);
-  font-weight: 600;
-  line-height: 1.3;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-ink);
   font-family: var(--font-display);
 }
 
-.titleLink {
-  color: var(--color-ink);
-  text-decoration: none;
-}
-
-.titleLink:hover {
-  color: var(--color-accent-hover);
-  text-decoration: underline;
-}
-
-.titleLink:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
-}
-
-/* ---- Zone 4: Summary ---- */
-
+/* Summary — muted gray */
 .summary {
   font-size: var(--type-body);
   line-height: 1.6;
-  color: var(--color-ink);
-  margin: 0;
+  color: var(--color-ink-muted);
+  margin: var(--spacing-2) 0 0 0;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  flex: 1;
 }
 
-/* ---- Zone 5: Tags ---- */
-
+/* Tags — monospace pills with dark background */
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--spacing-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -90,102 +76,111 @@
   font-family: var(--font-mono);
   font-size: var(--type-mono);
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--color-ink);
-  background-color: var(--color-chip-bg);
+  color: var(--color-ink-muted);
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-pill);
-  padding: var(--space-1) var(--space-3);
-  line-height: 1.5;
+  padding: var(--spacing-1) var(--spacing-3);
+  transition: all 0.2s ease;
 }
 
-/* ---- Zone 6: Button row ---- */
+.tag:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
 
+/* Button row — flex row side-by-side */
 .buttonRow {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  margin-top: auto;
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-4);
   flex-wrap: wrap;
 }
 
-/* Primary button — accent fill, white text (7.83:1 on accent) */
+/* Live app button — solid emerald */
 .primaryButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: var(--spacing-2);
   font-family: var(--font-sans);
-  font-size: var(--type-label);
-  font-weight: 500;
+  font-size: var(--type-body-sm);
+  font-weight: 600;
   line-height: 1.4;
   color: var(--color-on-accent);
   background-color: var(--color-accent);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-2) var(--spacing-4);
+  min-height: 36px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
   text-decoration: none;
-  border-radius: var(--radius-sm);
-  padding: var(--space-3) var(--space-5);
-  min-height: 44px;
-  transition: background-color var(--motion-fast) var(--ease-standard);
+  cursor: pointer;
 }
 
 .primaryButton:hover {
   background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
 }
 
 .primaryButton:focus-visible {
-  outline: var(--focus-ring);
+  outline: 2px solid var(--color-focus);
   outline-offset: var(--focus-ring-offset);
 }
 
-/* Secondary button — outline style, same visual weight as primary */
+/* GitHub button — outlined */
 .secondaryButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: var(--spacing-2);
   font-family: var(--font-sans);
-  font-size: var(--type-label);
-  font-weight: 500;
+  font-size: var(--type-body-sm);
+  font-weight: 600;
   line-height: 1.4;
-  color: var(--color-accent);
-  background-color: transparent;
-  border: 1px solid var(--color-border-strong);
+  color: var(--color-ink);
+  background: transparent;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-2) var(--spacing-4);
+  min-height: 36px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
   text-decoration: none;
-  border-radius: var(--radius-sm);
-  padding: var(--space-3) var(--space-5);
-  min-height: 44px;
-  transition: background-color var(--motion-fast) var(--ease-standard),
-    color var(--motion-fast) var(--ease-standard);
+  cursor: pointer;
 }
 
 .secondaryButton:hover {
-  background-color: var(--color-accent-tint);
-  color: var(--color-accent-hover);
+  background-color: rgba(16, 185, 129, 0.1);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: translateY(-2px);
 }
 
 .secondaryButton:focus-visible {
-  outline: var(--focus-ring);
+  outline: 2px solid var(--color-focus);
   outline-offset: var(--focus-ring-offset);
 }
 
-/* Disabled chip (PaddyCredit state b) — pill shape, chip fill, not focusable */
+/* Disabled chip — PaddyCredit private repo */
 .chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-sans);
-  font-size: var(--type-label);
-  font-weight: 500;
+  font-size: var(--type-body-sm);
+  font-weight: 600;
   line-height: 1.4;
-  color: var(--color-ink);
-  background-color: var(--color-chip-bg);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  padding: var(--space-3) var(--space-5);
-  min-height: 44px;
-  /* Same visual weight as the live app button — IA §5.2 state (b) */
+  color: var(--color-disabled-text);
+  background: transparent;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-2) var(--spacing-4);
+  min-height: 36px;
 }
 
-/* Chip is NOT focusable: aria-disabled + no tabindex + no interactive element.
- * The span has role="none" so it is decorative; the accessible name is
- * provided via aria-label on the parent span. */
+.chip[aria-disabled="true"] {
+  pointer-events: none;
+}

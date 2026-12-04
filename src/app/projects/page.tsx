@@ -72,7 +72,7 @@ export default function Projects() {
       <h1 className="title">Projects</h1>
 
       <p>
-        Curated case studies of backend systems I've built — Python/Django and Go / REST API projects.
+        Curated case studies of backend systems I built — Python/Django and Go / REST API projects.
       </p>
 
       <div className="grid">

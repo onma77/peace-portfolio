@@ -1,68 +1,52 @@
-/* WorkingApproach — 3 short principles (design direction §4.2, section 4)
- * Each principle ≤ 20 words. Section on warm paper background.
+/* WorkingApproach — modern numbered list, premium dark mode.
+ * Raw comments removed — React-friendly CSS only.
  */
 
 .section {
-  padding: var(--space-10) 0;
-}
-
-@media (min-width: 1024px) {
-  .section {
-    padding: var(--space-13) 0;
-  }
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
 }
 
 .heading {
   font-size: var(--type-heading-2);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
-  margin: 0 auto var(--space-8);
-  max-width: 720px;
-  padding: 0 var(--space-5);
-}
-
-@media (min-width: 768px) {
-  .heading {
-    padding: 0 var(--space-8);
-  }
+  color: var(--color-ink);
+  margin-bottom: var(--spacing-8);
+  text-align: center;
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-7);
+  gap: var(--spacing-6);
   max-width: 720px;
   margin: 0 auto;
-  padding: 0 var(--space-5);
+  padding: 0 var(--spacing-5);
   list-style: none;
-}
-
-@media (min-width: 768px) {
-  .list {
-    padding: 0 var(--space-8);
-  }
 }
 
 .item {
   display: flex;
-  gap: var(--space-5);
+  gap: var(--spacing-5);
   align-items: flex-start;
 }
 
-/* Mono index number — decorative, not essential */
+/* Large index number — clean typography */
 .index {
   font-family: var(--font-mono);
-  font-size: var(--type-mono);
-  font-weight: 500;
-  color: var(--color-ink-muted);
-  line-height: 1.5;
-  min-width: 2ch;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1;
+  min-width: 3ch;
   flex-shrink: 0;
 }
 
 .principle {
-  font-size: var(--type-lead);
-  line-height: 1.5;
-  color: var(--color-ink);
+  font-size: var(--type-body);
+  line-height: 1.7;
+  color: var(--color-ink-muted);
   margin: 0;
 }

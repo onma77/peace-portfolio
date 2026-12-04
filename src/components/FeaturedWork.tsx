@@ -1,18 +1,6 @@
 import ProjectCard, { type ProjectCardData } from "./ProjectCard";
 import styles from "./FeaturedWork.module.css";
 
-/**
- * Featured projects data.
- * Source: docs/projects/verified-project-inventory.md v1.1 (Director-confirmed D1, D2).
- *
- * PaddyCredit: ZIP-verified 2026-12-03; dual-button layout (PD-10).
- *   repositoryIsPublic is false — the GitHub chip renders disabled.
- *   When the repository is made public, flip this flag to true.
- *
- * TournamentLab: verified public repo; contribution documented (teams, fixtures, storage).
- *
- * Period Tracker: verified public repo; solo; backend-only, in-progress (PD-13).
- */
 const FEATURED_PROJECTS: ProjectCardData[] = [
   {
     slug: "paddycredit",
@@ -22,7 +10,6 @@ const FEATURED_PROJECTS: ProjectCardData[] = [
     technologies: ["Python", "Django", "PostgreSQL"],
     collaboration: "Collaborative",
     repositoryUrl: "https://github.com/tayande/paddycredit",
-    /* PD-10 dual-button variant */
     liveAppUrl: "https://paddycredit.onrender.com",
     repositoryIsPublic: false,
   },

@@ -1,133 +1,245 @@
-/* Hero — type-only variant (design direction §4.3)
- * No verified portrait; typography carries the identity.
- * Dark ink panel background band (Direction A §10.5 borrowing #1).
+/* Hero section — premium two-column dark mode layout.
+ * All verified content preserved exactly.
+ * No raw block comments — only React-friendly CSS.
  */
 
 .hero {
-  background-color: var(--color-ink-panel);
-  padding: var(--space-10) 0;
-  color: var(--color-ink-inverse);
+  background: var(--color-bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-4) var(--spacing-5);
+  position: relative;
+  overflow: hidden;
 }
 
-@media (min-width: 768px) {
-  .hero {
-    padding: var(--space-12) 0;
-  }
+/* Subtle grid background pattern — SVG grid overlay */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(#141419 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  opacity: 0.4;
+  z-index: 0;
 }
 
-@media (min-width: 1024px) {
-  .hero {
-    padding: var(--space-13) 0;
-  }
-}
-
+/* Hero inner — two-column flex on desktop */
 .heroInner {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 0 var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 1200px;
+  width: 100%;
+  padding: 0 var(--spacing-5);
+  gap: var(--spacing-8);
+  position: relative;
+  z-index: 1;
 }
 
 @media (min-width: 768px) {
   .heroInner {
-    padding: 0 var(--space-8);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-12);
+    max-width: 1400px;
   }
 }
 
-/* Eyebrow — mono, 12–14 px, letter-spaced, muted (on dark panel) */
+/* Text content column — left on desktop */
+.heroContent {
+  max-width: 600px;
+  text-align: center;
+  width: 100%;
+  order: 2;
+}
+
+@media (min-width: 768px) {
+  .heroContent {
+    text-align: left;
+    order: 1;
+    max-width: 560px;
+  }
+}
+
+/* Profile wrapper — right side on desktop, top on mobile */
+.profileWrapper {
+  width: 100%;
+  order: 1;
+}
+
+@media (min-width: 768px) {
+  .profileWrapper {
+    order: 2;
+    max-width: 360px;
+  }
+}
+
+/* Glowing gradient behind profile */
+.profileGlow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(
+    circle at center,
+    rgba(16, 185, 129, 0.35) 0%,
+    rgba(16, 185, 129, 0.1) 40%,
+    transparent 70%
+  );
+  transform: translate(-50%, -50%);
+  filter: blur(40px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .profileGlow {
+    width: 420px;
+    height: 420px;
+  }
+}
+
+/* Profile card — perfect circle */
+.profileCard {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--color-border-subtle);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(16, 185, 129, 0.2);
+  z-index: 1;
+  margin: 0 auto;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profileCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 60px rgba(16, 185, 129, 0.35);
+}
+
+.profilePhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Eyebrow — monospace, emerald green */
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: var(--type-mono);
-  font-weight: 500;
+  font-size: var(--type-body-sm);
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--color-ink-panel-accent);
-  margin: 0 0 var(--space-5);
+  letter-spacing: 0.05em;
+  color: var(--color-accent);
+  margin: 0 0 var(--spacing-3);
   line-height: 1.5;
 }
 
-/* h1 — display size (40 → 60 px fluid) */
+/* Name — massive bold typography */
 .title {
   font-size: var(--type-display);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.05;
-  margin: 0 0 var(--space-6);
-  color: var(--color-ink-inverse);
-  font-family: var(--font-display);
+  margin: 0 0 var(--spacing-4);
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
 }
 
-@media (max-width: 480px) {
-  .title {
-    font-size: 2.5rem; /* 40 px minimum on 320 px viewports */
-  }
-}
-
-/* Supporting paragraph — lead size, max 2 sentences */
+/* Statement — professional subtitle */
 .statement {
-  font-size: var(--type-lead);
-  line-height: 1.5;
-  color: var(--color-ink-panel-muted);
-  margin: 0 0 var(--space-8);
-  max-width: 60ch;
+  font-size: var(--type-body);
+  line-height: 1.7;
+  color: var(--color-ink-muted);
+  margin: 0 0 var(--spacing-6);
+  max-width: 52ch;
+  text-align: left;
 }
 
 /* CTA row */
 .ctaRow {
   display: flex;
-  align-items: center;
-  gap: var(--space-5);
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-4);
+  width: 100%;
 }
 
-/* Primary button — accent fill on dark panel */
+@media (min-width: 768px) {
+  .ctaRow {
+    flex-direction: row;
+    margin-top: 0;
+  }
+}
+
+/* Primary button — solid emerald */
 .primaryButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) var(--spacing-6);
   font-family: var(--font-sans);
-  font-size: var(--type-label);
-  font-weight: 500;
+  font-size: var(--type-body);
+  font-weight: 600;
   line-height: 1.4;
   color: var(--color-on-accent);
   background-color: var(--color-accent);
+  border-radius: var(--radius-md);
   text-decoration: none;
-  border-radius: var(--radius-sm);
-  padding: var(--space-4) var(--space-7);
-  min-height: 44px;
-  transition: background-color var(--motion-fast) var(--ease-standard);
+  transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .primaryButton:hover {
   background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
 }
 
 .primaryButton:focus-visible {
-  outline: var(--focus-ring);
+  outline: 2px solid var(--color-focus);
   outline-offset: var(--focus-ring-offset);
 }
 
-/* Secondary button — text style, mint accent on dark panel */
+/* Secondary button — outlined */
 .secondaryButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) var(--spacing-6);
   font-family: var(--font-sans);
-  font-size: var(--type-label);
-  font-weight: 500;
+  font-size: var(--type-body);
+  font-weight: 600;
   line-height: 1.4;
-  color: var(--color-ink-panel-accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  padding: var(--space-4) var(--space-4);
-  min-height: 44px;
+  color: var(--color-accent);
+  background: transparent;
+  border: 1.5px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.2s ease;
 }
 
 .secondaryButton:hover {
-  color: var(--color-ink-panel-muted);
-  text-decoration-thickness: 2px;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  transform: translateY(-2px);
 }
 
 .secondaryButton:focus-visible {
-  outline: var(--focus-ring);
+  outline: 2px solid var(--color-focus);
   outline-offset: var(--focus-ring-offset);
 }
