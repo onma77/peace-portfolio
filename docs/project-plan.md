@@ -215,25 +215,28 @@ A professional portfolio for Peace that presents selected work, communicates cap
 | M0 Workflow established | 0 | Agent files verified, docs complete | Complete |
 | M1 Architecture approved | 1 | Director approval recorded in `docs/architecture-recommendation.md` v1.1 (2026-12-03) | Complete, 2026-12-03 |
 | M2 Design approved | 2 | Design handoff + Director approval | Not started |
-| M3 Foundation green | 3 | CI and local quality gates pass | Not started |
+| M3 Foundation green | 3 | `npm run build` passes; TypeScript strict mode; `src/app/**`, `src/components/**`, `src/styles/**` scaffolded; design tokens landed in `src/styles/tokens.css` | In progress (scaffold complete, design tokens pending) |
 | M4 Feature complete | 4 | Acceptance criteria and QA pass | Not started |
 | M5 Release ready | 5 | QA recommendation + security sign-off | Not started |
 | M6 Live | 6 | Production verification | Not started |
 
-## 7. Current sprint — Phase 2 — Design (next)
+## 7. Current sprint — Phase 3 — Foundation (in progress)
 
-The Phase 2 design workstream is the next to start. The architecture (v1.1) is approved; design production opens with the following backlog, sequenced so the design handoff is complete before any implementation task is brief'd:
+The Phase 3 foundation work is in progress. The Next.js 16.5.0 scaffold has been created in the repo root (Director-approved stack: Next.js App Router + TypeScript + CSS Modules + npm). The `frontend-engineer` subagent is completing the `src/components/` and `src/styles/` placeholder files (T-3-01). Remaining Phase 3 tasks:
 
 | Task | Owner | Status | Notes |
 | --- | --- | --- | --- |
-| P2-D1 Audience and positioning synthesis | ui-ux-designer | Not started | Use the Director's recorded answers; no invented personas |
-| P2-D2 Information architecture and user flows (four routes + optional detail page) | ui-ux-designer | Not started | Include error/empty states |
-| P2-D3 Wireframes: Home, About, Projects, Contact, optional `/projects/[slug]` | ui-ux-designer | Not started | All states per design direction |
-| P2-D4 Visual system and design tokens (contrast-verified) | ui-ux-designer | Not started | Tokens from `docs/design/phase-1-design-direction.md` |
-| P2-D5 Component specifications: nav, project card, contact form island, button/chip set | ui-ux-designer | Not started | Must cover the PaddyCredit dual-button pattern (enabled live link + disabled "Repository private" chip) and PD-12 distinct campus-helpdesk positioning |
-| P2-D6 Design handoff checklist and accessibility verification (contrast, keyboard, focus) | ui-ux-designer | Not started | Gate for Phase 3 task briefs |
+| P3-F1 Next.js scaffold + root config + lockfile | coordinator | Complete | `create-next-app` run in temp dir, moved into repo root. Tailwind removed (PD-03 is CSS Modules). `package.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `.gitignore`, `next-env.d.ts`, `package-lock.json` all present and coordinator-owned. |
+| P3-F2 `src/app/` layout + "Coming Soon" page | coordinator | Complete | `src/app/layout.tsx` and `src/app/page.tsx` created. `src/app/globals.css` is a clean slate (reset + base typography, no Tailwind). |
+| P3-F3 `src/components/` + `src/styles/` placeholders | frontend-engineer (T-3-01) | In progress | Real placeholder files replacing `.gitkeep`. |
+| P3-F4 Design tokens (CSS custom properties) | coordinator (after T-3-01) | Not started | `src/styles/tokens.css` per `docs/design/phase-1-design-direction.md` §10.6. |
+| P3-F5 Shared contracts: `src/types/project.ts` + contact schema | coordinator | Not started | The `Project` interface and contact request/response schema, per `docs/architecture-recommendation.md` §6. |
+| P3-F6 CI pipeline (build + lint + type-check gates) | coordinator | Not started | GitHub Actions workflow in `.github/workflows/`. No push until Director approves. |
+| P3-F7 Environment variable documentation | coordinator | Not started | `.env.example` with documented variable names (no values). |
 
-Phase 0 tasks previously tracked in this sprint remain complete:
+Phase 2 design tasks P2-D1 and P2-D2 are complete (committed 2026-12-04). P2-D3 (wireframes), P2-D4 (visual system + tokens), P2-D5 (component specs), P2-D6 (handoff checklist) remain in the Phase 2 backlog and will be sequenced after Phase 3 is green.
+
+### Phase 0 tasks (all complete)
 
 | Task | Owner | Status |
 | --- | --- | --- |
@@ -363,3 +366,4 @@ Emergency security fixes may proceed only far enough to contain the issue, then 
 | --- | --- | --- |
 | 0.1.0 | 2026-12-02 | Initial plan created during Phase 0 |
 | 0.1.1 | 2026-12-03 | Phase 1 closed: §5 Phase 1 marked complete (2026-12-03); M1 architecture approval complete; §7 retitled "Phase 2 — Design (next)" with design handoff backlog added |
+| 0.2.0 | 2026-12-04 | Phase 3 foundation started: Next.js 16.5.0 scaffold created (Director-approved stack: App Router + TypeScript + CSS Modules + npm); §7 retitled "Phase 3 — Foundation (in progress)" with P3-F1…P3-F7 task table; M3 milestone updated; P2-D1/P2-D2 recorded as complete |

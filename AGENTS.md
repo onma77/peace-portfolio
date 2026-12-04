@@ -185,7 +185,12 @@ Until these are answered, agents may research and document options but must not 
 - OpenCode config: `.opencode/opencode.json`; agent files: `.opencode/agents/*.md`.
 - Reload after config changes: `opencode reload`.
 - Verify agent discovery: `opencode api agent.list --param "location[directory]=<absolute-project-path>"`. Use the operation ID (`agent.list`), not the raw path, for `--param` to be applied.
-- Application build/test commands will be added after the stack is approved. Do not guess them.
+- Node.js: 20.20.2 at `~/.local/node/bin/node` (prebuilt binary, no system install). Add `~/.local/node/bin` to `PATH` in any new shell before running npm commands.
+- Build: `npm run build` (TypeScript check + static generation).
+- Dev server: `npm run dev` (Turbopack).
+- Start: `npm start` (serves the built app).
+- Lint: `npm run lint` (ESLint).
+- The application commands above were recorded when the stack was approved (Phase 3, 2026-12-04). If the stack changes, update this section and the quality-gate commands accordingly.
 
 ## 14. Definition of done
 
