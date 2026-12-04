@@ -1,0 +1,46 @@
+/* FeaturedWork — section with responsive project card grid
+ * 1 column mobile, 2 columns ≥ 768 px, 3 columns ≥ 1024 px (design direction §5.1, §8.2)
+ */
+
+.section {
+  padding: var(--space-10) 0;
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: var(--space-13) 0;
+  }
+}
+
+.heading {
+  font-size: var(--type-heading-2);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 var(--space-8);
+}
+
+/* Grid: 1 col → 2 cols ≥ 768 px → 3 cols ≥ 1024 px */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+    padding: 0 var(--space-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-7);
+    padding: 0 var(--space-10);
+  }
+}

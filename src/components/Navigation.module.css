@@ -1,0 +1,256 @@
+/* Navigation — responsive header (design direction §8.3, §10.6)
+ * Mobile: disclosure menu < 1024 px; desktop: inline nav ≥ 1024 px.
+ */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+  height: 56px;
+}
+
+@media (min-width: 768px) {
+  .headerInner {
+    padding: 0 var(--space-8);
+    height: 64px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .headerInner {
+    padding: 0 var(--space-10);
+    height: 72px;
+  }
+}
+
+/* ---- Identity link ---- */
+
+.identity {
+  font-family: var(--font-display);
+  font-size: var(--type-heading-3);
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+.identity:hover {
+  color: var(--color-accent-hover);
+}
+
+/* ---- Desktop nav (hidden < 1024 px) ---- */
+
+.desktopNav {
+  display: none;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--type-label);
+  font-weight: 400;
+  color: var(--color-ink);
+  text-decoration: none;
+  padding: var(--space-2) var(--space-3);
+  min-height: 44px;
+  line-height: 1.4;
+  border-radius: var(--radius-sm);
+}
+
+.navLink:hover {
+  color: var(--color-accent-hover);
+}
+
+/* Current page: weight change + 2 px underline (non-colour indicator, WCAG 1.4.1) */
+.navLinkActive {
+  font-weight: 600;
+}
+
+.activeIndicator {
+  position: absolute;
+  bottom: 4px;
+  left: var(--space-3);
+  right: var(--space-3);
+  height: 2px;
+  background-color: var(--color-ink);
+  border-radius: 1px;
+}
+
+/* CTA style for Contact (primary button) */
+.navLinkCta {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-5);
+}
+
+.navLinkCta:hover {
+  background-color: var(--color-accent-hover);
+  color: var(--color-on-accent);
+}
+
+.navLinkCta:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Active CTA: weight + underline indicator in white */
+.navLinkActive.navLinkCta .activeIndicator {
+  background-color: var(--color-on-accent);
+}
+
+/* ---- Mobile nav (< 1024 px) ---- */
+
+.mobileNav {
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .mobileNav {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .desktopNav {
+    display: block;
+  }
+}
+
+/* Menu button */
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: none;
+  border: none;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--type-label);
+  font-weight: 500;
+  padding: var(--space-3) var(--space-4);
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.menuButton:hover {
+  color: var(--color-accent-hover);
+}
+
+.menuButton:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.menuButtonLabel {
+  line-height: 1;
+}
+
+.menuIcon {
+  flex-shrink: 0;
+}
+
+/* Disclosure panel */
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav-panel);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border-subtle);
+  box-shadow: var(--elevation-1);
+}
+
+.panelList {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3) var(--space-5);
+}
+
+.panelLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--type-label);
+  font-weight: 400;
+  color: var(--color-ink);
+  text-decoration: none;
+  padding: var(--space-4) var(--space-3);
+  min-height: 48px;
+  border-radius: var(--radius-sm);
+  position: relative;
+}
+
+.panelLink + .panelLink {
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.panelLink:hover {
+  color: var(--color-accent-hover);
+}
+
+.panelLink:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Current page indicator in panel */
+.panelLinkActive {
+  font-weight: 600;
+}
+
+.activeIndicatorPanel {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  right: var(--space-3);
+  height: 2px;
+  background-color: var(--color-ink);
+  border-radius: 1px;
+}
+
+/* CTA style in panel */
+.panelLinkCta {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-5);
+}
+
+.panelLinkCta:hover {
+  background-color: var(--color-accent-hover);
+  color: var(--color-on-accent);
+}
+
+.panelLinkActive.panelLinkCta .activeIndicatorPanel {
+  background-color: var(--color-on-accent);
+}

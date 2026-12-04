@@ -1,0 +1,133 @@
+/* Hero — type-only variant (design direction §4.3)
+ * No verified portrait; typography carries the identity.
+ * Dark ink panel background band (Direction A §10.5 borrowing #1).
+ */
+
+.hero {
+  background-color: var(--color-ink-panel);
+  padding: var(--space-10) 0;
+  color: var(--color-ink-inverse);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: var(--space-12) 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding: var(--space-13) 0;
+  }
+}
+
+.heroInner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .heroInner {
+    padding: 0 var(--space-8);
+  }
+}
+
+/* Eyebrow — mono, 12–14 px, letter-spaced, muted (on dark panel) */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-panel-accent);
+  margin: 0 0 var(--space-5);
+  line-height: 1.5;
+}
+
+/* h1 — display size (40 → 60 px fluid) */
+.title {
+  font-size: var(--type-display);
+  font-weight: 600;
+  line-height: 1.05;
+  margin: 0 0 var(--space-6);
+  color: var(--color-ink-inverse);
+  font-family: var(--font-display);
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 2.5rem; /* 40 px minimum on 320 px viewports */
+  }
+}
+
+/* Supporting paragraph — lead size, max 2 sentences */
+.statement {
+  font-size: var(--type-lead);
+  line-height: 1.5;
+  color: var(--color-ink-panel-muted);
+  margin: 0 0 var(--space-8);
+  max-width: 60ch;
+}
+
+/* CTA row */
+.ctaRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+
+/* Primary button — accent fill on dark panel */
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: var(--type-label);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  padding: var(--space-4) var(--space-7);
+  min-height: 44px;
+  transition: background-color var(--motion-fast) var(--ease-standard);
+}
+
+.primaryButton:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.primaryButton:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Secondary button — text style, mint accent on dark panel */
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: var(--type-label);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-ink-panel-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  padding: var(--space-4) var(--space-4);
+  min-height: 44px;
+}
+
+.secondaryButton:hover {
+  color: var(--color-ink-panel-muted);
+  text-decoration-thickness: 2px;
+}
+
+.secondaryButton:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}

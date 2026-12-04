@@ -1,0 +1,70 @@
+/* AboutTeaser — 2–4 sentences + link to /about (design direction §4.2, section 5) */
+
+.section {
+  padding: var(--space-10) 0;
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: var(--space-13) 0;
+  }
+}
+
+.heading {
+  font-size: var(--type-heading-2);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 auto var(--space-6);
+  max-width: 720px;
+  padding: 0 var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .heading {
+    padding: 0 var(--space-8);
+  }
+}
+
+.content {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .content {
+    padding: 0 var(--space-8);
+  }
+}
+
+.text {
+  font-size: var(--type-lead);
+  line-height: 1.5;
+  color: var(--color-ink);
+  margin: 0 0 var(--space-6);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--type-label);
+  font-weight: 500;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  padding: var(--space-2) 0;
+  min-height: 24px;
+}
+
+.link:hover {
+  color: var(--color-accent-hover);
+  text-decoration-thickness: 2px;
+}
+
+.link:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}

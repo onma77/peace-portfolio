@@ -1,0 +1,8 @@
+/* Home page — section wrapper
+ * Sections handle their own padding; this is just a container.
+ */
+
+.page {
+  display: flex;
+  flex-direction: column;
+}

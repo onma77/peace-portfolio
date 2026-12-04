@@ -1,0 +1,68 @@
+/* WorkingApproach — 3 short principles (design direction §4.2, section 4)
+ * Each principle ≤ 20 words. Section on warm paper background.
+ */
+
+.section {
+  padding: var(--space-10) 0;
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: var(--space-13) 0;
+  }
+}
+
+.heading {
+  font-size: var(--type-heading-2);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 auto var(--space-8);
+  max-width: 720px;
+  padding: 0 var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .heading {
+    padding: 0 var(--space-8);
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .list {
+    padding: 0 var(--space-8);
+  }
+}
+
+.item {
+  display: flex;
+  gap: var(--space-5);
+  align-items: flex-start;
+}
+
+/* Mono index number — decorative, not essential */
+.index {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono);
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  line-height: 1.5;
+  min-width: 2ch;
+  flex-shrink: 0;
+}
+
+.principle {
+  font-size: var(--type-lead);
+  line-height: 1.5;
+  color: var(--color-ink);
+  margin: 0;
+}
